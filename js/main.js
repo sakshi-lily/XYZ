@@ -432,6 +432,7 @@ update();
       'influencer-marketing.html',
       'performance-marketing.html',
       'pr-services.html',
+      'hr-payroll-services.html',
       'payroll-services.html',
       'hr-services.html',
       'global-accounting-advisory.html',
@@ -442,7 +443,7 @@ update();
     document.querySelectorAll('.sq-dd-item, .sq-mob-sublink').forEach(el => {
       el.classList.remove('sq-nav-active');
       const href = (el.getAttribute('href') || '').toLowerCase();
-      if (servicePages.includes(file) && (href === file || (file === 'global-accounting-advisory.html' && href === 'global-accounting.html') || (file === 'global-accounting.html' && href === 'global-accounting-advisory.html'))) {
+      if (servicePages.includes(file) && (href === file || (file === 'global-accounting-advisory.html' && href === 'global-accounting.html') || (file === 'global-accounting.html' && href === 'global-accounting-advisory.html') || ((file === 'hr-services.html' || file === 'payroll-services.html') && href === 'hr-payroll-services.html'))) {
         el.classList.add('sq-nav-active');
       } else if (file === 'services.html' && hash && href.endsWith(hash)) {
         el.classList.add('sq-nav-active');

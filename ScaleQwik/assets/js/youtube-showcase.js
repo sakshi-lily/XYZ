@@ -17,6 +17,7 @@
     const label = card.getAttribute('data-yt-title') || 'ScaleQwik AI Short';
     if (!id) return;
 
+    document.querySelectorAll('.reel-section video').forEach(v => { try { v.pause(); } catch (_) {} });
     lastTrigger = card;
     if (titleEl) titleEl.textContent = label;
     if (extLink) extLink.href = url;

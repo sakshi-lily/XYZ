@@ -1,5 +1,102 @@
 /* ScaleQwik — E-Commerce Interactive Script */
 (() => {
+  // 0. Hero Showcase Video Controls (autoplay, muted, loop, click-to-toggle, seek, fullscreen)
+  const heroVid = document.getElementById('ec-hero-video');
+  const vShell = document.querySelector('.ec-video-shell');
+  const playBtn = document.getElementById('ec-vid-play');
+  const muteBtn = document.getElementById('ec-vid-mute');
+  const timeEl = document.getElementById('ec-vid-time');
+  const seekEl = document.getElementById('ec-vid-seek');
+  const fullBtn = document.getElementById('ec-vid-full');
+  const errBox = document.getElementById('ec-vid-error');
+  const retryBtn = document.getElementById('ec-vid-retry');
+
+  const ICO_PLAY = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg>';
+  const ICO_PAUSE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7V5Zm6 0h4v14h-4V5Z"/></svg>';
+  const ICO_MUTE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>';
+  const ICO_UNMUTE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
+
+  function fmt(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  if (heroVid) {
+    const syncVid = () => {
+      if (playBtn) {
+        const playing = !heroVid.paused && !heroVid.ended;
+        playBtn.innerHTML = playing ? ICO_PAUSE : ICO_PLAY;
+        playBtn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+      }
+      if (muteBtn) {
+        muteBtn.innerHTML = heroVid.muted ? ICO_MUTE : ICO_UNMUTE;
+        muteBtn.setAttribute('aria-label', heroVid.muted ? 'Unmute video' : 'Mute video');
+        muteBtn.setAttribute('aria-pressed', String(heroVid.muted));
+      }
+      if (timeEl) timeEl.textContent = `${fmt(heroVid.currentTime)} / ${fmt(heroVid.duration)}`;
+      if (seekEl && Number.isFinite(heroVid.duration) && heroVid.duration > 0) {
+        seekEl.value = String((heroVid.currentTime / heroVid.duration) * 100);
+      }
+    };
+
+    const togglePlay = () => {
+      if (heroVid.paused || heroVid.ended) heroVid.play().catch(() => {});
+      else heroVid.pause();
+    };
+
+    heroVid.addEventListener('play', syncVid);
+    heroVid.addEventListener('pause', syncVid);
+    heroVid.addEventListener('volumechange', syncVid);
+    heroVid.addEventListener('timeupdate', syncVid);
+    heroVid.addEventListener('loadedmetadata', () => { if (errBox) errBox.hidden = true; syncVid(); });
+    heroVid.addEventListener('error', () => { if (errBox) errBox.hidden = false; });
+
+    if (vShell) {
+      vShell.addEventListener('click', e => {
+        if (e.target.closest('.ec-vid-controls') || e.target.closest('.ec-vid-error')) return;
+        togglePlay();
+      });
+    }
+    if (playBtn) playBtn.addEventListener('click', e => { e.stopPropagation(); togglePlay(); });
+    if (muteBtn) muteBtn.addEventListener('click', e => { e.stopPropagation(); heroVid.muted = !heroVid.muted; syncVid(); });
+    if (seekEl) {
+      seekEl.addEventListener('click', e => e.stopPropagation());
+      seekEl.addEventListener('input', e => {
+        e.stopPropagation();
+        if (Number.isFinite(heroVid.duration) && heroVid.duration > 0) {
+          heroVid.currentTime = (parseFloat(seekEl.value) / 100) * heroVid.duration;
+        }
+      });
+    }
+    if (fullBtn) {
+      fullBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        if (document.fullscreenElement === vShell || document.fullscreenElement === heroVid) {
+          document.exitFullscreen?.();
+        } else if (vShell?.requestFullscreen) {
+          vShell.requestFullscreen().catch(() => heroVid.webkitEnterFullscreen?.());
+        } else {
+          heroVid.webkitEnterFullscreen?.();
+        }
+      });
+    }
+    if (retryBtn) {
+      retryBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        if (errBox) errBox.hidden = true;
+        heroVid.load();
+        heroVid.play().catch(() => {});
+      });
+    }
+
+    // Attempt immediate muted autoplay cleanly
+    heroVid.muted = true;
+    heroVid.play().catch(() => {});
+    syncVid();
+  }
+
   const range = document.getElementById('ec-range');
   const after = document.getElementById('ec-pane-after');
   const divider = document.getElementById('ec-divider');

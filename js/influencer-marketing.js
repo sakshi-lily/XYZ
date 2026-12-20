@@ -242,7 +242,178 @@
   resetBtn?.addEventListener('click', () => { form?.reset(); if (successBox) successBox.hidden = true; if (form) form.hidden = false; document.getElementById('im-name')?.focus(); });
   editBtn?.addEventListener('click', () => { if (pendingBox) pendingBox.hidden = true; if (form) form.hidden = false; document.getElementById('im-name')?.focus(); });
 
-  // 7. Scroll Reveal
+  // 7. Content in Motion — 5-Video Carousel (Single-Active Autoplay, Controls, Dots, Pause Off-screen)
+  const cimSection = document.getElementById('content-in-motion');
+  const cimTrack = document.getElementById('im-cim-track');
+  if (cimSection && cimTrack) {
+    const cimCards = [...cimTrack.querySelectorAll('.im-cim-card')];
+    const cimVideos = cimCards.map(c => c.querySelector('video')).filter(Boolean);
+    const cimDots = [...cimSection.querySelectorAll('.im-cim-dot')];
+    const cimPos = document.getElementById('im-cim-pos');
+    const cimPrev = document.getElementById('im-cim-prev');
+    const cimNext = document.getElementById('im-cim-next');
+    const reducedM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const ICO_PLAY = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg>';
+    const ICO_PAUSE = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7V5Zm6 0h4v14h-4V5Z"/></svg>';
+    const ICO_MUTE = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>';
+    const ICO_UNMUTE = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
+
+    let activeIdx = 0;
+    let sectionVisible = false;
+
+    const fmtT = s => (!Number.isFinite(s) || s < 0) ? '0:00' : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+    function syncCimCard(card, v) {
+      const frame = card.querySelector('.im-cim-frame');
+      const tBtn = card.querySelector('.im-cim-toggle');
+      const mBtn = card.querySelector('.im-cim-mute');
+      const timeEl = card.querySelector('.im-cim-time');
+      const seekEl = card.querySelector('.im-cim-seek');
+      const playing = !v.paused && !v.ended;
+      frame?.classList.toggle('is-playing', playing);
+      if (tBtn) {
+        tBtn.innerHTML = playing ? ICO_PAUSE : ICO_PLAY;
+        tBtn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+      }
+      if (mBtn) {
+        mBtn.innerHTML = v.muted ? ICO_MUTE : ICO_UNMUTE;
+        mBtn.setAttribute('aria-label', v.muted ? 'Unmute video' : 'Mute video');
+        mBtn.setAttribute('aria-pressed', String(v.muted));
+      }
+      if (timeEl) timeEl.textContent = fmtT(v.currentTime);
+      if (seekEl && Number.isFinite(v.duration) && v.duration > 0) {
+        seekEl.value = String((v.currentTime / v.duration) * 100);
+      }
+    }
+
+    function activateSlide(idx, shouldPlay = true, shouldScroll = true) {
+      const count = cimCards.length;
+      if (!count) return;
+      activeIdx = ((idx % count) + count) % count;
+
+      cimCards.forEach((c, i) => {
+        const on = i === activeIdx;
+        c.classList.toggle('is-active', on);
+        const v = c.querySelector('video');
+        if (!v) return;
+        if (on && shouldPlay && !document.hidden) {
+          v.muted = true;
+          v.play().catch(() => {});
+        } else if (!on && !v.paused) {
+          try { v.pause(); } catch (_) {}
+        }
+        syncCimCard(c, v);
+      });
+
+      cimDots.forEach((d, i) => {
+        const on = i === activeIdx;
+        d.classList.toggle('is-active', on);
+        d.setAttribute('aria-selected', String(on));
+      });
+      if (cimPos) cimPos.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
+
+      if (shouldScroll) {
+        const target = cimCards[activeIdx];
+        const left = target.offsetLeft - cimTrack.offsetLeft;
+        cimTrack.scrollTo({ left, behavior: reducedM ? 'instant' : 'smooth' });
+      }
+    }
+
+    cimCards.forEach((card, idx) => {
+      const frame = card.querySelector('.im-cim-frame');
+      const v = card.querySelector('video');
+      const bigPlay = card.querySelector('.im-cim-bigplay');
+      const tBtn = card.querySelector('.im-cim-toggle');
+      const mBtn = card.querySelector('.im-cim-mute');
+      const fBtn = card.querySelector('.im-cim-full');
+      const seekEl = card.querySelector('.im-cim-seek');
+      const errBox = card.querySelector('.im-cim-err');
+      const retryBtn = card.querySelector('.im-cim-retry');
+      if (!frame || !v) return;
+
+      v.addEventListener('play', () => syncCimCard(card, v));
+      v.addEventListener('pause', () => syncCimCard(card, v));
+      v.addEventListener('volumechange', () => syncCimCard(card, v));
+      v.addEventListener('timeupdate', () => syncCimCard(card, v));
+      v.addEventListener('loadedmetadata', () => { if (errBox) errBox.hidden = true; syncCimCard(card, v); });
+      v.addEventListener('error', () => { if (errBox) errBox.hidden = false; });
+
+      const togglePlay = () => {
+        if (idx !== activeIdx) {
+          activateSlide(idx, true, true);
+        } else if (v.paused || v.ended) {
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      };
+
+      frame.addEventListener('click', e => {
+        if (e.target.closest('.im-cim-ctrls') || e.target.closest('.im-cim-err') || e.target.closest('.im-cim-bigplay')) return;
+        togglePlay();
+      });
+      bigPlay?.addEventListener('click', e => { e.stopPropagation(); activateSlide(idx, true, true); });
+      tBtn?.addEventListener('click', e => { e.stopPropagation(); togglePlay(); });
+      mBtn?.addEventListener('click', e => { e.stopPropagation(); v.muted = !v.muted; syncCimCard(card, v); });
+      seekEl?.addEventListener('click', e => e.stopPropagation());
+      seekEl?.addEventListener('input', e => {
+        e.stopPropagation();
+        if (Number.isFinite(v.duration) && v.duration > 0) {
+          v.currentTime = (parseFloat(seekEl.value) / 100) * v.duration;
+        }
+      });
+      fBtn?.addEventListener('click', e => {
+        e.stopPropagation();
+        if (document.fullscreenElement === frame || document.fullscreenElement === v) {
+          document.exitFullscreen?.();
+        } else if (frame.requestFullscreen) {
+          frame.requestFullscreen().catch(() => v.webkitEnterFullscreen?.());
+        } else {
+          v.webkitEnterFullscreen?.();
+        }
+      });
+      retryBtn?.addEventListener('click', e => {
+        e.stopPropagation();
+        if (errBox) errBox.hidden = true;
+        v.load();
+        activateSlide(idx, true, false);
+      });
+
+      syncCimCard(card, v);
+    });
+
+    cimPrev?.addEventListener('click', () => activateSlide(activeIdx - 1, true, true));
+    cimNext?.addEventListener('click', () => activateSlide(activeIdx + 1, true, true));
+    cimDots.forEach((d, i) => d.addEventListener('click', () => activateSlide(i, true, true)));
+    cimTrack.addEventListener('keydown', e => {
+      if (e.target === cimTrack && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+        e.preventDefault();
+        activateSlide(activeIdx + (e.key === 'ArrowRight' ? 1 : -1), true, true);
+      }
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        sectionVisible = entry.isIntersecting;
+        if (!sectionVisible) {
+          cimVideos.forEach(v => { if (!v.paused) try { v.pause(); } catch (_) {} });
+        } else if (!reducedM && !document.hidden) {
+          activateSlide(activeIdx, true, false);
+        }
+      }, { threshold: 0.15 }).observe(cimSection);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        cimVideos.forEach(v => { if (!v.paused) try { v.pause(); } catch (_) {} });
+      } else if (sectionVisible && !reducedM) {
+        activateSlide(activeIdx, true, false);
+      }
+    });
+  }
+
+  // 8. Scroll Reveal
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const reveals = [...document.querySelectorAll('.im-reveal')];
   if ('IntersectionObserver' in window && !reduced) {
