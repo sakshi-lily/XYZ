@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem("sq-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("sq-theme")||"light";var l=localStorage.getItem("sq-lang")||"en";document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr"}catch(e){document.documentElement.dataset.theme="light"}</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact Us | ScaleQwik</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/i18n.css">
 </head>
 <body>
 <div class="sq">
@@ -37,10 +38,9 @@
           <a href="index.html#testimonials">Clients</a>
           <a href="index.html#faq">FAQ</a>
           <div class="sq-dd" data-dd="contact">
-            <button class="sq-dd-trigger sq-nav-active" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sq-dd-contact">Contact<svg class="sq-dd-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+            <a class="sq-dd-trigger sq-nav-active" href="brands-contact.html" aria-expanded="false" aria-haspopup="true" aria-controls="sq-dd-contact">Contact<svg class="sq-dd-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></a>
             <div class="sq-dd-menu sq-dd-menu-contact" id="sq-dd-contact" role="menu" aria-hidden="true" aria-label="Contact menu">
               <a class="sq-dd-item" role="menuitem" href="brands-contact.html"><span>Brands Contact Us</span><span class="sq-dd-item-chev" aria-hidden="true">↗</span></a>
-              <a class="sq-dd-item" role="menuitem" href="creator-network.html"><span>Creator Contact Us</span><span class="sq-dd-item-chev" aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
@@ -323,43 +323,6 @@
     </section>
   </main>
 
-  <footer class="site-footer" id="contact">
-    <div class="wrap">
-      <div class="footer-main">
-        <div class="footer-brand">
-          <a class="brand" href="index.html">
-            <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><path fill="#29036C" d="M5 17 31 3Q34 1 38 4L45 8 19 24Q17 26 17 31L7 25Q1 22 5 17Z"/><path fill="#6C40B5" d="M30 17 41 23Q48 28 41 34L17 47 3 40 28 25Q30 23 30 17Z"/></svg>
-            <b>Scale<span>Qwik</span></b>
-          </a>
-          <p>Creator-led marketing, commerce, and business solutions for brands ready to reach new audiences.</p>
-          <div class="footer-socials">
-            <a data-contact="linkedin" aria-label="LinkedIn" hidden>in</a>
-            <a data-contact="instagram" aria-label="Instagram" hidden><span class="footer-instagram" aria-hidden="true"></span></a>
-            <a data-contact="email-social" href="mailto:shivam@scaleqwik.com" aria-label="Email"><span class="footer-envelope" aria-hidden="true"></span></a>
-          <a data-contact="youtube" href="https://www.youtube.com/@scaleqwikai-c3b" target="_blank" rel="noopener noreferrer" aria-label="ScaleQwik AI on YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg></a></div>
-        </div>
-        <div class="footer-contact">
-          <h3>Get in touch</h3>
-          <div class="footer-contact-row"><span class="footer-pin" aria-hidden="true"></span><span data-contact="address">3rd Floor, JMD Regent Arcade, MG Road, Gurugram, Haryana, 122001</span></div>
-          <div class="footer-contact-row"><span class="footer-phone" aria-hidden="true">☎</span><a data-contact="phone">Phone — to be added</a></div>
-          <div class="footer-contact-row"><span class="footer-envelope" aria-hidden="true"></span><a data-contact="email" href="mailto:shivam@scaleqwik.com">shivam@scaleqwik.com</a></div>
-          <div class="footer-contact-row"><a class="footer-inquiry" href="contact.html">Brand and creator inquiries ↗</a></div>
-        </div>
-        <div class="footer-links">
-          <h3>Explore our services</h3>
-          <a href="influencer-marketing.html">Influencer Marketing</a>
-          <a href="global-accounting.html">Global Accounting &amp; Advisory</a>
-          <a href="ecommerce.html">E-Commerce &amp; Amazon Growth</a>
-          <a href="customer-services.html">Customer Experience Services</a>
-          <a href="contact.html?type=creators#creators">Careers &amp; collaborations</a>
-        <a href="https://www.youtube.com/@scaleqwikai-c3b" target="_blank" rel="noopener noreferrer">ScaleQwik AI YouTube ↗</a></div>
-      </div>
-      <div class="footer-base">
-        <span>© <span id="sq-footer-year">2026</span> ScaleQwik.</span>
-        <a href="#" class="footer-top">Back to top ↑</a>
-      </div>
-    </div>
-  </footer>
 
   <!-- Mobile Navigation Drawer -->
   <div class="sq-mob-backdrop" aria-hidden="true"></div>
@@ -386,10 +349,9 @@
       <a class="sq-mob-link" href="index.html#testimonials">Clients</a>
       <a class="sq-mob-link" href="index.html#faq">FAQ</a>
       <div class="sq-mob-acc is-open">
-        <button class="sq-mob-acc-btn" type="button" aria-expanded="true"><span>Contact</span><svg class="sq-dd-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+        <a class="sq-mob-acc-btn" href="brands-contact.html"><span>Contact</span><svg class="sq-dd-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></a>
         <div class="sq-mob-acc-panel"><div class="sq-mob-acc-inner">
           <a class="sq-mob-sublink" href="brands-contact.html">Brands Contact Us</a>
-          <a class="sq-mob-sublink" href="creator-network.html">Creator Contact Us</a>
         </div></div>
       </div>
     </nav>
@@ -410,5 +372,8 @@
 
 <script src="js/main.js"></script>
 <script src="js/contact.js"></script>
+<script src="js/i18n-dict.js"></script>
+<script src="js/i18n-dict-ext.js"></script>
+<script src="js/i18n.js"></script>
 </body>
 </html>

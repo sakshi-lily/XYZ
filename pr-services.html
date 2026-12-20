@@ -40,10 +40,9 @@
           <a href="index.html#testimonials">Clients</a>
           <a href="index.html#faq">FAQ</a>
           <div class="sq-dd" data-dd="contact">
-            <button class="sq-dd-trigger" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sq-dd-contact">Contact<svg class="sq-dd-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+            <a class="sq-dd-trigger" href="brands-contact.html" aria-expanded="false" aria-haspopup="true" aria-controls="sq-dd-contact">Contact<svg class="sq-dd-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></a>
             <div class="sq-dd-menu sq-dd-menu-contact" id="sq-dd-contact" role="menu" aria-hidden="true" aria-label="Contact menu">
               <a class="sq-dd-item" role="menuitem" href="brands-contact.html"><span>Brands Contact Us</span><span class="sq-dd-item-chev" aria-hidden="true">↗</span></a>
-              <a class="sq-dd-item" role="menuitem" href="creator-contact.html"><span>Creator Contact Us</span><span class="sq-dd-item-chev" aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
@@ -351,6 +350,11 @@
       <div class="wrap pr-why-split pr-reveal">
         <div class="pr-why-media">
           <img src="assets/pr/pr-why-newsroom.jpg" alt="Communications strategists reviewing printed storyboards and purple brand sheets at a studio desk" loading="lazy">
+          <div class="pr-why-scrim" aria-hidden="true"></div>
+          <div class="pr-why-cap">
+            <small>Editorial Strategy</small>
+            <strong>Human-led narratives crafted for lasting media credibility</strong>
+          </div>
         </div>
         <div class="pr-why-copy">
           <span class="ey">Why Choose ScaleQwik</span>
@@ -449,22 +453,6 @@
       </div>
     </section>
 
-    <!-- 11. FAQ Accordion (7 Exact Questions) -->
-    <section class="pr-section wrap" aria-labelledby="pr-faq-title">
-      <div class="pr-sec-head is-center pr-reveal">
-        <span class="ey">FAQ</span>
-        <h2 id="pr-faq-title">Frequently Asked <em>Questions</em></h2>
-      </div>
-      <div class="pr-faq">
-        <div class="pr-faq-item is-open"><button class="pr-faq-btn" type="button" aria-expanded="true"><span>What are public relations services?</span><span class="pr-faq-ico" aria-hidden="true">+</span></button><div class="pr-faq-panel"><div class="pr-faq-inner"><p>Public relations services manage how a business communicates with the media, customers, industry peers, and the public through storytelling, press announcements, media outreach, thought leadership, and reputation management.</p></div></div></div>
-        <div class="pr-faq-item"><button class="pr-faq-btn" type="button" aria-expanded="false"><span>How can PR help build brand reputation?</span><span class="pr-faq-ico" aria-hidden="true">+</span></button><div class="pr-faq-panel"><div class="pr-faq-inner"><p>Consistent, transparent storytelling and credible third-party coverage reinforce trust over time, clarify your market position, and help audiences evaluate your brand with confidence.</p></div></div></div>
-        <div class="pr-faq-item"><button class="pr-faq-btn" type="button" aria-expanded="false"><span>What is the difference between PR and advertising?</span><span class="pr-faq-ico" aria-hidden="true">+</span></button><div class="pr-faq-panel"><div class="pr-faq-inner"><p>Advertising buys guaranteed placement for promotional messages. PR focuses on earning credible editorial coverage, media relationships, and public trust through newsworthy stories and thoughtful communication.</p></div></div></div>
-        <div class="pr-faq-item"><button class="pr-faq-btn" type="button" aria-expanded="false"><span>How does media outreach work?</span><span class="pr-faq-ico" aria-hidden="true">+</span></button><div class="pr-faq-panel"><div class="pr-faq-inner"><p>We research journalists covering your sector, develop relevant story angles, prepare concise press materials, send personalized pitches, and coordinate follow-ups or interviews while respecting editorial independence.</p></div></div></div>
-        <div class="pr-faq-item"><button class="pr-faq-btn" type="button" aria-expanded="false"><span>Does ScaleQwik provide digital PR services?</span><span class="pr-faq-ico" aria-hidden="true">+</span></button><div class="pr-faq-panel"><div class="pr-faq-inner"><p>Yes. Our digital PR programs focus on online publications, brand mentions, executive commentary, and search-friendly storytelling designed to strengthen your digital brand footprint.</p></div></div></div>
-        <div class="pr-faq-item"><button class="pr-faq-btn" type="button" aria-expanded="false"><span>How do you measure PR campaign performance?</span><span class="pr-faq-ico" aria-hidden="true">+</span></button><div class="pr-faq-panel"><div class="pr-faq-inner"><p>We track media mentions, coverage quality, message alignment, brand sentiment themes, referral traffic where measurable, and progress against the communication goals agreed before launch.</p></div></div></div>
-        <div class="pr-faq-item"><button class="pr-faq-btn" type="button" aria-expanded="false"><span>Can PR help startups and growing businesses?</span><span class="pr-faq-ico" aria-hidden="true">+</span></button><div class="pr-faq-panel"><div class="pr-faq-inner"><p>Yes. Early-stage and growing brands use PR to introduce their mission clearly, build credibility during product launches, support investor or partner conversations, and stand out in competitive markets.</p></div></div></div>
-      </div>
-    </section>
 
     <!-- 12. Final CTA + Enquiry Form -->
     <section class="pr-section pr-cta-wrap" id="pr-enquiry" aria-labelledby="pr-enq-title">
@@ -566,46 +554,6 @@
     </section>
   </main>
 
-  <!-- Consistent ScaleQwik Footer -->
-  <footer class="site-footer" id="contact">
-    <div class="wrap">
-      <div class="footer-main">
-        <div class="footer-brand">
-          <a class="brand" href="index.html">
-            <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><path fill="#29036C" d="M5 17 31 3Q34 1 38 4L45 8 19 24Q17 26 17 31L7 25Q1 22 5 17Z"/><path fill="#6C40B5" d="M30 17 41 23Q48 28 41 34L17 47 3 40 28 25Q30 23 30 17Z"/></svg>
-            <b>Scale<span>Qwik</span></b>
-          </a>
-          <p>Helping brands scale faster using AI-powered automated work solutions across marketing, PR, commerce, and operations.</p>
-          <div class="footer-socials">
-            <a data-contact="linkedin" aria-label="LinkedIn" hidden>in</a>
-            <a data-contact="instagram" aria-label="Instagram" hidden><span class="footer-instagram" aria-hidden="true"></span></a>
-            <a data-contact="email-social" href="mailto:shivam@scaleqwik.com" aria-label="Email"><span class="footer-envelope" aria-hidden="true"></span></a>
-          <a data-contact="youtube" href="https://www.youtube.com/@scaleqwikai-c3b" target="_blank" rel="noopener noreferrer" aria-label="ScaleQwik AI on YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg></a></div>
-        </div>
-        <div class="footer-contact">
-          <h3>Get in touch</h3>
-          <div class="footer-contact-row"><span class="footer-pin" aria-hidden="true"></span><span data-contact="address">3rd Floor, JMD Regent Arcade, MG Road, Gurugram, Haryana, 122001</span></div>
-          <div class="footer-contact-row"><span class="footer-phone" aria-hidden="true">☎</span><a data-contact="phone">Phone — to be added</a></div>
-          <div class="footer-contact-row"><span class="footer-envelope" aria-hidden="true"></span><a data-contact="email" href="mailto:shivam@scaleqwik.com">shivam@scaleqwik.com</a></div>
-          <div class="footer-contact-row"><a class="footer-inquiry" href="brands-contact.html">Brand and creator inquiries ↗</a></div>
-        </div>
-        <div class="footer-links">
-          <h3>Explore our services</h3>
-          <a href="influencer-marketing.html">Influencer Marketing</a>
-          <a href="performance-marketing.html">Performance Marketing</a>
-          <a href="global-accounting-advisory.html">Global Accounting &amp; Advisory</a>
-          <a href="ecommerce.html">E-Commerce &amp; Amazon Growth</a>
-          <a href="pr-services.html">PR Services</a>
-          <a href="payroll-services.html">Payroll Services</a>
-          <a href="hr-services.html">HR Services</a>
-        <a href="https://www.youtube.com/@scaleqwikai-c3b" target="_blank" rel="noopener noreferrer">ScaleQwik AI YouTube ↗</a></div>
-      </div>
-      <div class="footer-base">
-        <span>© <span id="sq-footer-year">2026</span> ScaleQwik. All Rights Reserved.</span>
-        <a href="#top" class="footer-top">Back to top ↑</a>
-      </div>
-    </div>
-  </footer>
 
   <!-- Mobile Navigation Drawer -->
   <div class="sq-mob-backdrop" aria-hidden="true"></div>
@@ -632,10 +580,9 @@
       <a class="sq-mob-link" href="index.html#testimonials">Clients</a>
       <a class="sq-mob-link" href="index.html#faq">FAQ</a>
       <div class="sq-mob-acc">
-        <button class="sq-mob-acc-btn" type="button" aria-expanded="false"><span>Contact</span><svg class="sq-dd-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+        <a class="sq-mob-acc-btn" href="brands-contact.html"><span>Contact</span><svg class="sq-dd-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></a>
         <div class="sq-mob-acc-panel"><div class="sq-mob-acc-inner">
           <a class="sq-mob-sublink" href="brands-contact.html">Brands Contact Us</a>
-          <a class="sq-mob-sublink" href="creator-contact.html">Creator Contact Us</a>
         </div></div>
       </div>
     </nav>

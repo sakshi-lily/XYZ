@@ -36,6 +36,7 @@
 
   cards.forEach(card => {
     card.addEventListener('click', e => {
+      if (e.target.closest('.sq-yt-embed')) return;
       e.preventDefault();
       openPlayer(card);
     });

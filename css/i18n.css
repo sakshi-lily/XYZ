@@ -1,3 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap');
+
+html[lang="hi"],
+html[lang="hi"] body,
+html[lang="hi"] .sq,
+html[lang="hi"] .sq h1,
+html[lang="hi"] .sq h2,
+html[lang="hi"] .sq h3,
+html[lang="hi"] .sq p,
+html[lang="hi"] .sq a,
+html[lang="hi"] .sq button,
+html[lang="hi"] .sq input,
+html[lang="hi"] .sq select,
+html[lang="hi"] .sq textarea,
+html[lang="hi"] .sq label {
+  font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", Inter, system-ui, sans-serif;
+}
+
 /* ScaleQwik — Language Switcher Dropdown & RTL Localization Support */
 .sq .sq-lang {
   position: relative;

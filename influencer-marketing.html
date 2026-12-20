@@ -39,10 +39,9 @@
           <a href="index.html#testimonials">Clients</a>
           <a href="index.html#faq">FAQ</a>
           <div class="sq-dd" data-dd="contact">
-            <button class="sq-dd-trigger" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sq-dd-contact">Contact<svg class="sq-dd-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+            <a class="sq-dd-trigger" href="brands-contact.html" aria-expanded="false" aria-haspopup="true" aria-controls="sq-dd-contact">Contact<svg class="sq-dd-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></a>
             <div class="sq-dd-menu sq-dd-menu-contact" id="sq-dd-contact" role="menu" aria-hidden="true" aria-label="Contact menu">
               <a class="sq-dd-item" role="menuitem" href="brands-contact.html"><span>Brands Contact Us</span><span class="sq-dd-item-chev" aria-hidden="true">↗</span></a>
-              <a class="sq-dd-item" role="menuitem" href="creator-contact.html"><span>Creator Contact Us</span><span class="sq-dd-item-chev" aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
@@ -69,11 +68,19 @@
 
         <div class="im-hero-visual">
           <div class="im-video-card">
-            <video id="im-hero-video" src="assets/media/scaleqwik-reel-1.mp4" autoplay muted loop playsinline preload="metadata" aria-label="ScaleQwik influencer campaign reel preview"></video>
+            <img class="im-hero-poster" src="assets/youtube/-5zKMoGkI3w.jpg" alt="" aria-hidden="true">
+            <iframe
+              id="im-hero-video"
+              class="im-hero-yt"
+              src="https://www.youtube.com/embed/-5zKMoGkI3w?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=-5zKMoGkI3w&amp;playsinline=1&amp;controls=0&amp;modestbranding=1&amp;rel=0&amp;iv_load_policy=3"
+              title="ScaleQwik Influencer Marketing Campaign Reel"
+              allow="autoplay; encrypted-media; picture-in-picture; web-share"
+              allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"></iframe>
             <div class="im-video-shade" aria-hidden="true"></div>
             <div class="im-vhud">
               <span class="im-vchip">Campaign Reel</span>
-              <button class="im-vid-btn" id="im-vid-toggle" type="button" aria-label="Pause hero video" aria-pressed="false">❚❚</button>
+              <a class="im-vid-btn" href="https://www.youtube.com/shorts/-5zKMoGkI3w" target="_blank" rel="noopener noreferrer" aria-label="Open campaign reel on YouTube" title="Watch on YouTube">↗</a>
             </div>
             <div class="im-vcap">
               <strong>AI-Matched Creator Campaigns</strong>
@@ -94,34 +101,6 @@
   </div>
 
   <main id="main-content">
-    <!-- 4. Introduction — Strategy Over Followers -->
-    <section class="im-section wrap" aria-labelledby="im-intro-title">
-      <div class="im-editorial im-reveal">
-        <div class="im-ed-copy">
-          <span class="ey">Strategy Over Followers</span>
-          <h2 id="im-intro-title">Influence Is More Than Numbers. <em>It's About Trust.</em></h2>
-          <p>Successful influencer marketing starts with understanding your audience. We connect brands with creators whose communities, content and credibility align with your business objectives.</p>
-          <div class="im-ed-pillars">
-            <div><strong>Audience Relevance</strong><span>Real community fit over vanity follower spikes.</span></div>
-            <div><strong>Creator Credibility</strong><span>Voices audiences already listen to and trust.</span></div>
-            <div><strong>Business Alignment</strong><span>Every brief links back to clear brand goals.</span></div>
-          </div>
-        </div>
-        <div class="im-ed-media">
-          <div class="im-ed-vid"><video src="assets/media/scaleqwik-reel-2.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Creator storytelling preview"></video></div>
-          <div class="im-ed-vid"><video src="assets/media/scaleqwik-reel-3.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Brand collaboration preview"></video></div>
-          <div class="im-ed-bar">
-            <div class="im-av-stack" aria-hidden="true">
-              <img src="assets/creators/techhgt.jpg" alt="" loading="lazy">
-              <img src="assets/creators/fatkrrent.jpg" alt="" loading="lazy">
-              <img src="assets/creators/classifiedyt.jpg" alt="" loading="lazy">
-              <img src="assets/creators/mpree-fits.jpg" alt="" loading="lazy">
-            </div>
-            <span>Curated voices across Technology, Beauty, Gaming, Fashion &amp; Lifestyle</span>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- 5. Brand Trust / Verified Platforms & Creator Showcase -->
     <section class="im-section im-alt" aria-labelledby="im-trust-title">
@@ -139,21 +118,100 @@
           </div>
         </div>
 
-        <!-- Campaign Showcase Reels (Original ScaleQwik Local Assets) -->
-        <div class="im-reel-grid im-reveal">
-          <article class="im-rcard">
-            <video src="assets/media/scaleqwik-reel-4.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Product demo collaboration format"></video>
-            <div class="im-rcard-b"><small>Format 01</small><h3>Product Demos &amp; Reviews</h3><p>Walkthroughs crafted to answer buyer questions and earn confidence naturally.</p></div>
-          </article>
-          <article class="im-rcard">
-            <video src="assets/media/scaleqwik-reel-5.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Lifestyle storytelling format"></video>
-            <div class="im-rcard-b"><small>Format 02</small><h3>Lifestyle Storytelling</h3><p>Organic day-in-the-life integrations that preserve each creator's real voice.</p></div>
-          </article>
-          <article class="im-rcard">
-            <video src="assets/media/scaleqwik-reel-6.mp4" autoplay muted loop playsinline preload="metadata" aria-label="UGC launch wave format"></video>
-            <div class="im-rcard-b"><small>Format 03</small><h3>UGC &amp; Launch Waves</h3><p>Coordinated creator drops ready for repurposing across paid and owned channels.</p></div>
-          </article>
+        <!-- Official ScaleQwik YouTube Channel — 4 Real Videos (Autoplay, Muted, Looping) -->
+        <div class="im-yt-showcase im-reveal" aria-labelledby="im-yt-title">
+          <div class="im-yt-head">
+            <div>
+              <span class="ey">Official YouTube Channel</span>
+              <h3 id="im-yt-title">Watch Real Videos from <em>@scaleqwikai-c3b</em></h3>
+              <p>Four live creator &amp; AI marketing shorts embedded directly from the official ScaleQwik YouTube channel — muted, autoplaying, and looping seamlessly.</p>
+            </div>
+            <a class="btn im-yt-cta" href="https://youtube.com/@scaleqwikai-c3b?si=bf0AKds6VXp-r_2V" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
+              Explore More on YouTube ↗
+            </a>
+          </div>
+
+          <div class="im-yt-grid">
+            <article class="im-yt-card">
+              <div class="im-yt-frame">
+                <iframe
+                  src="https://www.youtube.com/embed/m-QbX7h7P4M?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=m-QbX7h7P4M&amp;playsinline=1&amp;rel=0&amp;modestbranding=1"
+                  title="ScaleQwik AI Short 1 — m-QbX7h7P4M"
+                  allow="autoplay; encrypted-media; picture-in-picture; web-share"
+                  allowfullscreen
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  loading="lazy"></iframe>
+              </div>
+              <div class="im-yt-meta">
+                <div>
+                  <strong>ScaleQwik AI · Short 01</strong>
+                  <span>@scaleqwikai-c3b · YouTube</span>
+                </div>
+                <a href="https://www.youtube.com/shorts/m-QbX7h7P4M" target="_blank" rel="noopener noreferrer" aria-label="Watch Short 01 on YouTube">Watch ↗</a>
+              </div>
+            </article>
+
+            <article class="im-yt-card">
+              <div class="im-yt-frame">
+                <iframe
+                  src="https://www.youtube.com/embed/dYsT54LWtqc?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=dYsT54LWtqc&amp;playsinline=1&amp;rel=0&amp;modestbranding=1"
+                  title="ScaleQwik AI Short 2 — dYsT54LWtqc"
+                  allow="autoplay; encrypted-media; picture-in-picture; web-share"
+                  allowfullscreen
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  loading="lazy"></iframe>
+              </div>
+              <div class="im-yt-meta">
+                <div>
+                  <strong>ScaleQwik AI · Short 02</strong>
+                  <span>@scaleqwikai-c3b · YouTube</span>
+                </div>
+                <a href="https://www.youtube.com/shorts/dYsT54LWtqc" target="_blank" rel="noopener noreferrer" aria-label="Watch Short 02 on YouTube">Watch ↗</a>
+              </div>
+            </article>
+
+            <article class="im-yt-card">
+              <div class="im-yt-frame">
+                <iframe
+                  src="https://www.youtube.com/embed/-5zKMoGkI3w?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=-5zKMoGkI3w&amp;playsinline=1&amp;rel=0&amp;modestbranding=1"
+                  title="ScaleQwik AI Short 3 — -5zKMoGkI3w"
+                  allow="autoplay; encrypted-media; picture-in-picture; web-share"
+                  allowfullscreen
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  loading="lazy"></iframe>
+              </div>
+              <div class="im-yt-meta">
+                <div>
+                  <strong>ScaleQwik AI · Short 03</strong>
+                  <span>@scaleqwikai-c3b · YouTube</span>
+                </div>
+                <a href="https://www.youtube.com/shorts/-5zKMoGkI3w" target="_blank" rel="noopener noreferrer" aria-label="Watch Short 03 on YouTube">Watch ↗</a>
+              </div>
+            </article>
+
+            <article class="im-yt-card">
+              <div class="im-yt-frame">
+                <iframe
+                  src="https://www.youtube.com/embed/wS6OMx4WVUE?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=wS6OMx4WVUE&amp;playsinline=1&amp;rel=0&amp;modestbranding=1"
+                  title="ScaleQwik AI Short 4 — wS6OMx4WVUE"
+                  allow="autoplay; encrypted-media; picture-in-picture; web-share"
+                  allowfullscreen
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  loading="lazy"></iframe>
+              </div>
+              <div class="im-yt-meta">
+                <div>
+                  <strong>ScaleQwik AI · Short 04</strong>
+                  <span>@scaleqwikai-c3b · YouTube</span>
+                </div>
+                <a href="https://www.youtube.com/shorts/wS6OMx4WVUE" target="_blank" rel="noopener noreferrer" aria-label="Watch Short 04 on YouTube">Watch ↗</a>
+              </div>
+            </article>
+          </div>
         </div>
+
+        
 
         <!-- Filterable 10 Real Local Creator Profiles -->
         <div class="im-filters" role="tablist" aria-label="Filter showcased creators by niche">
@@ -167,54 +225,64 @@
 
         <div class="im-creator-grid">
           <article class="im-cc im-reveal" data-cat="tech">
-            <a class="im-cc-av" href="https://www.instagram.com/tech_easyy/" target="_blank" rel="noopener noreferrer"><img src="assets/creators/tech-easyy.png" alt="@tech_easyy portrait" loading="lazy"></a>
-            <span class="im-cc-cat">Technology</span>
-            <a class="im-cc-handle" href="https://www.instagram.com/tech_easyy/" target="_blank" rel="noopener noreferrer">@tech_easyy</a>
+            <a class="im-cc-link" href="https://www.instagram.com/tech_easyy/" target="_blank" rel="noopener noreferrer">
+              <div class="im-cc-av"><img src="assets/creators/tech-easyy.png" alt="@tech_easyy portrait" loading="lazy"></div>
+              <div class="im-cc-bar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span class="im-cc-handle">@tech_easyy</span><span class="im-cc-ext" aria-hidden="true">↗</span></div>
+            </a>
           </article>
           <article class="im-cc im-reveal" data-cat="tech">
-            <a class="im-cc-av" href="https://www.instagram.com/techhgt/" target="_blank" rel="noopener noreferrer"><img src="assets/creators/techhgt.jpg" alt="@techhgt portrait" loading="lazy"></a>
-            <span class="im-cc-cat">Technology</span>
-            <a class="im-cc-handle" href="https://www.instagram.com/techhgt/" target="_blank" rel="noopener noreferrer">@techhgt</a>
+            <a class="im-cc-link" href="https://www.instagram.com/techhgt/" target="_blank" rel="noopener noreferrer">
+              <div class="im-cc-av"><img src="assets/creators/techhgt.jpg" alt="@techhgt portrait" loading="lazy"></div>
+              <div class="im-cc-bar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span class="im-cc-handle">@techhgt</span><span class="im-cc-ext" aria-hidden="true">↗</span></div>
+            </a>
           </article>
           <article class="im-cc im-reveal" data-cat="beauty">
-            <a class="im-cc-av" href="https://www.instagram.com/cherry_blossoms_050/" target="_blank" rel="noopener noreferrer"><img src="assets/creators/cherry-blossoms-050.png" alt="@cherry_blossoms_050 portrait" loading="lazy"></a>
-            <span class="im-cc-cat">Beauty</span>
-            <a class="im-cc-handle" href="https://www.instagram.com/cherry_blossoms_050/" target="_blank" rel="noopener noreferrer">@cherry_blossoms_050</a>
+            <a class="im-cc-link" href="https://www.instagram.com/cherry_blossoms_050/" target="_blank" rel="noopener noreferrer">
+              <div class="im-cc-av"><img src="assets/creators/cherry-blossoms-050.png" alt="@cherry_blossoms_050 portrait" loading="lazy"></div>
+              <div class="im-cc-bar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span class="im-cc-handle">@cherry_blossoms_050</span><span class="im-cc-ext" aria-hidden="true">↗</span></div>
+            </a>
           </article>
           <article class="im-cc im-reveal" data-cat="beauty">
-            <a class="im-cc-av" href="https://www.instagram.com/fatkrrent/" target="_blank" rel="noopener noreferrer"><img src="assets/creators/fatkrrent.jpg" alt="@fatkrrent portrait" loading="lazy"></a>
-            <span class="im-cc-cat">Beauty</span>
-            <a class="im-cc-handle" href="https://www.instagram.com/fatkrrent/" target="_blank" rel="noopener noreferrer">@fatkrrent</a>
+            <a class="im-cc-link" href="https://www.instagram.com/fatkrrent/" target="_blank" rel="noopener noreferrer">
+              <div class="im-cc-av"><img src="assets/creators/fatkrrent.jpg" alt="@fatkrrent portrait" loading="lazy"></div>
+              <div class="im-cc-bar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span class="im-cc-handle">@fatkrrent</span><span class="im-cc-ext" aria-hidden="true">↗</span></div>
+            </a>
           </article>
           <article class="im-cc im-reveal" data-cat="gaming">
-            <a class="im-cc-av" href="https://www.youtube.com/@classifiedyt" target="_blank" rel="noopener noreferrer"><img src="assets/creators/classifiedyt.jpg" alt="@classifiedyt avatar" loading="lazy"></a>
-            <span class="im-cc-cat">Gaming · YT</span>
-            <a class="im-cc-handle" href="https://www.youtube.com/@classifiedyt" target="_blank" rel="noopener noreferrer">@classifiedyt</a>
+            <a class="im-cc-link" href="https://www.youtube.com/@classifiedyt" target="_blank" rel="noopener noreferrer">
+              <div class="im-cc-av"><img src="assets/creators/classifiedyt.jpg" alt="@classifiedyt portrait" loading="lazy"></div>
+              <div class="im-cc-bar"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg><span class="im-cc-handle">@classifiedyt</span><span class="im-cc-ext" aria-hidden="true">↗</span></div>
+            </a>
           </article>
           <article class="im-cc im-reveal" data-cat="gaming">
-            <a class="im-cc-av" href="https://www.youtube.com/@kreationlive/videos" target="_blank" rel="noopener noreferrer"><img src="assets/creators/kreationlive.jpg" alt="@kreationlive avatar" loading="lazy"></a>
-            <span class="im-cc-cat">Gaming · YT</span>
-            <a class="im-cc-handle" href="https://www.youtube.com/@kreationlive/videos" target="_blank" rel="noopener noreferrer">@kreationlive</a>
+            <a class="im-cc-link" href="https://www.youtube.com/@kreationlive/videos" target="_blank" rel="noopener noreferrer">
+              <div class="im-cc-av"><img src="assets/creators/kreationlive.jpg" alt="@kreationlive portrait" loading="lazy"></div>
+              <div class="im-cc-bar"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg><span class="im-cc-handle">@kreationlive</span><span class="im-cc-ext" aria-hidden="true">↗</span></div>
+            </a>
           </article>
           <article class="im-cc im-reveal" data-cat="fashion">
-            <a class="im-cc-av" href="https://www.instagram.com/spreadinggyan123/" target="_blank" rel="noopener noreferrer"><img src="assets/creators/spreadinggyan123.png" alt="@spreadinggyan123 portrait" loading="lazy"></a>
-            <span class="im-cc-cat">Fashion</span>
-            <a class="im-cc-handle" href="https://www.instagram.com/spreadinggyan123/" target="_blank" rel="noopener noreferrer">@spreadinggyan123</a>
+            <a class="im-cc-link" href="https://www.instagram.com/spreadinggyan123/" target="_blank" rel="noopener noreferrer">
+              <div class="im-cc-av"><img src="assets/creators/spreadinggyan123.png" alt="@spreadinggyan123 portrait" loading="lazy"></div>
+              <div class="im-cc-bar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span class="im-cc-handle">@spreadinggyan123</span><span class="im-cc-ext" aria-hidden="true">↗</span></div>
+            </a>
           </article>
           <article class="im-cc im-reveal" data-cat="fashion">
-            <a class="im-cc-av" href="https://www.instagram.com/mpree.fits/" target="_blank" rel="noopener noreferrer"><img src="assets/creators/mpree-fits.jpg" alt="@mpree.fits portrait" loading="lazy"></a>
-            <span class="im-cc-cat">Fashion</span>
-            <a class="im-cc-handle" href="https://www.instagram.com/mpree.fits/" target="_blank" rel="noopener noreferrer">@mpree.fits</a>
+            <a class="im-cc-link" href="https://www.instagram.com/mpree.fits/" target="_blank" rel="noopener noreferrer">
+              <div class="im-cc-av"><img src="assets/creators/mpree-fits.jpg" alt="@mpree.fits portrait" loading="lazy"></div>
+              <div class="im-cc-bar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span class="im-cc-handle">@mpree.fits</span><span class="im-cc-ext" aria-hidden="true">↗</span></div>
+            </a>
           </article>
           <article class="im-cc im-reveal" data-cat="lifestyle">
-            <a class="im-cc-av" href="https://www.instagram.com/xbhandesiri_/reels/" target="_blank" rel="noopener noreferrer"><img src="assets/creators/xbhandesiri.png" alt="@xbhandesiri_ portrait" loading="lazy"></a>
-            <span class="im-cc-cat">Lifestyle</span>
-            <a class="im-cc-handle" href="https://www.instagram.com/xbhandesiri_/reels/" target="_blank" rel="noopener noreferrer">@xbhandesiri_</a>
+            <a class="im-cc-link" href="https://www.instagram.com/xbhandesiri_/reels/" target="_blank" rel="noopener noreferrer">
+              <div class="im-cc-av"><img src="assets/creators/xbhandesiri.png" alt="@xbhandesiri_ portrait" loading="lazy"></div>
+              <div class="im-cc-bar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span class="im-cc-handle">@xbhandesiri_</span><span class="im-cc-ext" aria-hidden="true">↗</span></div>
+            </a>
           </article>
           <article class="im-cc im-reveal" data-cat="lifestyle">
-            <a class="im-cc-av" href="https://www.instagram.com/techchampion123/" target="_blank" rel="noopener noreferrer"><img src="assets/creators/techchampion123.jpg" alt="@techchampion123 portrait" loading="lazy"></a>
-            <span class="im-cc-cat">Lifestyle</span>
-            <a class="im-cc-handle" href="https://www.instagram.com/techchampion123/" target="_blank" rel="noopener noreferrer">@techchampion123</a>
+            <a class="im-cc-link" href="https://www.instagram.com/techchampion123/" target="_blank" rel="noopener noreferrer">
+              <div class="im-cc-av"><img src="assets/creators/techchampion123.jpg" alt="@techchampion123 portrait" loading="lazy"></div>
+              <div class="im-cc-bar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span class="im-cc-handle">@techchampion123</span><span class="im-cc-ext" aria-hidden="true">↗</span></div>
+            </a>
           </article>
         </div>
       </div>
@@ -279,23 +347,6 @@
       </div>
     </section>
 
-    <!-- 9. Six Influencer Marketing Solutions -->
-    <section class="im-section im-alt" aria-labelledby="im-sol-title">
-      <div class="wrap">
-        <div class="im-sec-head is-center im-reveal">
-          <span class="ey">Solutions</span>
-          <h2 id="im-sol-title">Influencer Marketing Solutions That <em>Drive Growth</em></h2>
-        </div>
-        <div class="im-sol-grid">
-          <article class="im-sol-card im-reveal"><span>01</span><h3>Brand Awareness Campaigns</h3><p>Increase brand visibility through relevant creator partnerships.</p><a href="#im-enquiry" data-preset="Brand Awareness Campaigns">Discuss →</a></article>
-          <article class="im-sol-card im-reveal"><span>02</span><h3>Product Launch Campaigns</h3><p>Build excitement and awareness around new products and services.</p><a href="#im-enquiry" data-preset="Product Launch Campaigns">Discuss →</a></article>
-          <article class="im-sol-card im-reveal"><span>03</span><h3>Micro &amp; Macro Influencer Campaigns</h3><p>Connect with creators across different audience sizes and niches.</p><a href="#im-enquiry" data-preset="Micro &amp; Macro Influencer Campaigns">Discuss →</a></article>
-          <article class="im-sol-card im-reveal"><span>04</span><h3>UGC &amp; Content Collaborations</h3><p>Generate authentic creator-led content for digital marketing channels.</p><a href="#im-enquiry" data-preset="UGC &amp; Content Collaborations">Discuss →</a></article>
-          <article class="im-sol-card im-reveal"><span>05</span><h3>Performance-Based Influencer Campaigns</h3><p>Build campaigns focused on measurable traffic, leads and conversions.</p><a href="#im-enquiry" data-preset="Performance-Based Influencer Campaigns">Discuss →</a></article>
-          <article class="im-sol-card im-reveal"><span>06</span><h3>Long-Term Creator Partnerships</h3><p>Develop sustainable creator relationships that strengthen brand trust.</p><a href="#im-enquiry" data-preset="Long-Term Creator Partnerships">Discuss →</a></article>
-        </div>
-      </div>
-    </section>
 
     <!-- 10. AI-Powered Influencer Marketing Dashboard Section -->
     <section class="im-section wrap" aria-labelledby="im-ai-title">
@@ -357,48 +408,7 @@
       </div>
     </section>
 
-    <!-- 12. Why Choose ScaleQwik? -->
-    <section class="im-section wrap" aria-labelledby="im-why-title">
-      <div class="im-why-split im-reveal">
-        <div>
-          <span class="ey">Why Brands Choose ScaleQwik</span>
-          <h2 id="im-why-title">Built for Trust, Scale &amp; <em>Clear Outcomes.</em></h2>
-          <div class="im-why-grid">
-            <div><strong>Strategic Creator Selection</strong><span>Curated rosters matched to brand positioning.</span></div>
-            <div><strong>AI-Powered Campaign Insights</strong><span>Faster discovery and structured tracking signals.</span></div>
-            <div><strong>Authentic Brand Collaborations</strong><span>Creator-first briefs that audiences enjoy.</span></div>
-            <div><strong>End-to-End Campaign Management</strong><span>Sourcing, contracting, approvals, and go-live QA.</span></div>
-            <div><strong>Transparent Reporting</strong><span>Clear metrics without inflated vanity numbers.</span></div>
-            <div><strong>Scalable Marketing Solutions</strong><span>From focused launches to ongoing advocacy.</span></div>
-          </div>
-        </div>
-        <div class="im-why-mosaic" aria-label="Featured creator portrait collage">
-          <img src="assets/creators/tech-easyy.png" alt="Technology creator portrait" loading="lazy">
-          <img src="assets/creators/cherry-blossoms-050.png" alt="Beauty creator portrait" loading="lazy">
-          <img src="assets/creators/spreadinggyan123.png" alt="Fashion creator portrait" loading="lazy">
-          <img src="assets/creators/xbhandesiri.png" alt="Lifestyle creator portrait" loading="lazy">
-        </div>
-      </div>
-    </section>
 
-    <!-- 13. FAQ Accordion (7 Exact Questions) -->
-    <section class="im-section im-alt" aria-labelledby="im-faq-title">
-      <div class="wrap">
-        <div class="im-sec-head is-center im-reveal">
-          <span class="ey">FAQ</span>
-          <h2 id="im-faq-title">Frequently Asked <em>Questions</em></h2>
-        </div>
-        <div class="im-faq">
-          <div class="im-faq-item is-open"><button class="im-faq-btn" type="button" aria-expanded="true"><span>What is influencer marketing?</span><span class="im-faq-ico" aria-hidden="true">+</span></button><div class="im-faq-panel"><div class="im-faq-inner"><p>Influencer marketing connects your brand with trusted creators who share authentic stories, product reviews, and recommendations with engaged communities relevant to your business.</p></div></div></div>
-          <div class="im-faq-item"><button class="im-faq-btn" type="button" aria-expanded="false"><span>How does ScaleQwik select the right creators?</span><span class="im-faq-ico" aria-hidden="true">+</span></button><div class="im-faq-panel"><div class="im-faq-inner"><p>We evaluate audience geography, niche relevance, engagement consistency, content craft, past brand fit, and brand safety before presenting a curated shortlist for approval.</p></div></div></div>
-          <div class="im-faq-item"><button class="im-faq-btn" type="button" aria-expanded="false"><span>Can influencer marketing generate sales and qualified leads?</span><span class="im-faq-ico" aria-hidden="true">+</span></button><div class="im-faq-panel"><div class="im-faq-inner"><p>Yes. When paired with clear calls-to-action, trackable links, landing pages, and paid amplification of winning creator content, campaigns can support both qualified leads and sales.</p></div></div></div>
-          <div class="im-faq-item"><button class="im-faq-btn" type="button" aria-expanded="false"><span>What is the difference between micro and macro influencers?</span><span class="im-faq-ico" aria-hidden="true">+</span></button><div class="im-faq-panel"><div class="im-faq-inner"><p>Micro influencers typically reach smaller, highly focused niche audiences with closer community trust, while macro influencers offer broader reach suited to large awareness moments.</p></div></div></div>
-          <div class="im-faq-item"><button class="im-faq-btn" type="button" aria-expanded="false"><span>Does ScaleQwik manage end-to-end influencer campaigns?</span><span class="im-faq-ico" aria-hidden="true">+</span></button><div class="im-faq-panel"><div class="im-faq-inner"><p>Yes — from brand mapping, creator sourcing, and briefing through product seeding, draft review, publishing schedules, and post-campaign reporting.</p></div></div></div>
-          <div class="im-faq-item"><button class="im-faq-btn" type="button" aria-expanded="false"><span>How do you measure influencer campaign performance?</span><span class="im-faq-ico" aria-hidden="true">+</span></button><div class="im-faq-panel"><div class="im-faq-inner"><p>We track reach, engagement quality, video completion, link clicks, traffic, and conversions — matched to the primary goal agreed upon before launch.</p></div></div></div>
-          <div class="im-faq-item"><button class="im-faq-btn" type="button" aria-expanded="false"><span>Can influencer marketing support B2B brands?</span><span class="im-faq-ico" aria-hidden="true">+</span></button><div class="im-faq-panel"><div class="im-faq-inner"><p>Yes. B2B brands collaborate with industry educators, SaaS reviewers, tech creators, and LinkedIn voices to build credibility, product awareness, and inbound demand.</p></div></div></div>
-        </div>
-      </div>
-    </section>
 
     <!-- 14. Final Lead Generation Section -->
     <section class="im-section wrap" id="im-enquiry" aria-labelledby="im-enq-title">
@@ -507,46 +517,6 @@
     </section>
   </main>
 
-  <!-- Consistent ScaleQwik Footer -->
-  <footer class="site-footer" id="contact">
-    <div class="wrap">
-      <div class="footer-main">
-        <div class="footer-brand">
-          <a class="brand" href="index.html">
-            <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><path fill="#29036C" d="M5 17 31 3Q34 1 38 4L45 8 19 24Q17 26 17 31L7 25Q1 22 5 17Z"/><path fill="#6C40B5" d="M30 17 41 23Q48 28 41 34L17 47 3 40 28 25Q30 23 30 17Z"/></svg>
-            <b>Scale<span>Qwik</span></b>
-          </a>
-          <p>Helping brands scale faster using AI-powered automated work solutions across marketing, commerce, and operations.</p>
-          <div class="footer-socials">
-            <a data-contact="linkedin" aria-label="LinkedIn" hidden>in</a>
-            <a data-contact="instagram" aria-label="Instagram" hidden><span class="footer-instagram" aria-hidden="true"></span></a>
-            <a data-contact="email-social" href="mailto:shivam@scaleqwik.com" aria-label="Email"><span class="footer-envelope" aria-hidden="true"></span></a>
-          <a data-contact="youtube" href="https://www.youtube.com/@scaleqwikai-c3b" target="_blank" rel="noopener noreferrer" aria-label="ScaleQwik AI on YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg></a></div>
-        </div>
-        <div class="footer-contact">
-          <h3>Get in touch</h3>
-          <div class="footer-contact-row"><span class="footer-pin" aria-hidden="true"></span><span data-contact="address">3rd Floor, JMD Regent Arcade, MG Road, Gurugram, Haryana, 122001</span></div>
-          <div class="footer-contact-row"><span class="footer-phone" aria-hidden="true">☎</span><a data-contact="phone">Phone — to be added</a></div>
-          <div class="footer-contact-row"><span class="footer-envelope" aria-hidden="true"></span><a data-contact="email" href="mailto:shivam@scaleqwik.com">shivam@scaleqwik.com</a></div>
-          <div class="footer-contact-row"><a class="footer-inquiry" href="brands-contact.html">Brand and creator inquiries ↗</a></div>
-        </div>
-        <div class="footer-links">
-          <h3>Explore our services</h3>
-          <a href="influencer-marketing.html">Influencer Marketing</a>
-          <a href="performance-marketing.html">Performance Marketing</a>
-          <a href="global-accounting-advisory.html">Global Accounting &amp; Advisory</a>
-          <a href="ecommerce.html">E-Commerce &amp; Amazon Growth</a>
-          <a href="pr-services.html">PR Services</a>
-          <a href="payroll-services.html">Payroll Services</a>
-          <a href="hr-services.html">HR Services</a>
-        <a href="https://www.youtube.com/@scaleqwikai-c3b" target="_blank" rel="noopener noreferrer">ScaleQwik AI YouTube ↗</a></div>
-      </div>
-      <div class="footer-base">
-        <span>© <span id="sq-footer-year">2026</span> ScaleQwik. All Rights Reserved.</span>
-        <a href="#top" class="footer-top">Back to top ↑</a>
-      </div>
-    </div>
-  </footer>
 
   <!-- Mobile Navigation Drawer -->
   <div class="sq-mob-backdrop" aria-hidden="true"></div>
@@ -573,10 +543,9 @@
       <a class="sq-mob-link" href="index.html#testimonials">Clients</a>
       <a class="sq-mob-link" href="index.html#faq">FAQ</a>
       <div class="sq-mob-acc">
-        <button class="sq-mob-acc-btn" type="button" aria-expanded="false"><span>Contact</span><svg class="sq-dd-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+        <a class="sq-mob-acc-btn" href="brands-contact.html"><span>Contact</span><svg class="sq-dd-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></a>
         <div class="sq-mob-acc-panel"><div class="sq-mob-acc-inner">
           <a class="sq-mob-sublink" href="brands-contact.html">Brands Contact Us</a>
-          <a class="sq-mob-sublink" href="creator-contact.html">Creator Contact Us</a>
         </div></div>
       </div>
     </nav>

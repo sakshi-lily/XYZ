@@ -474,3 +474,49 @@ html[data-theme="dark"] .hr-page .site-footer {
   .hr-reveal { opacity: 1; transform: none; transition: none; }
   .hr-arch-card, .hr-arch-media img { transition: none; }
 }
+
+/* === DISTINCT VISUAL IDENTITY: People & Culture Team Studio === */
+.hr-page {
+  --bg: #fbf9ff;
+  --soft: #f2ebfb;
+  --card: #ffffff;
+}
+html[data-theme="dark"] .hr-page {
+  --bg: #110d1e;
+  --soft: #1c1333;
+  --card: #21163a;
+}
+.hr-masthead {
+  background:
+    radial-gradient(rgba(108, 64, 181, 0.14) 1.25px, transparent 1.25px) 0 0 / 26px 26px,
+    linear-gradient(180deg, #faf7ff 0%, #f4edfc 75%, var(--bg) 100%);
+  border-bottom: 1px solid var(--line);
+}
+html[data-theme="dark"] .hr-masthead {
+  background:
+    radial-gradient(rgba(184, 150, 251, 0.16) 1.25px, transparent 1.25px) 0 0 / 26px 26px,
+    linear-gradient(180deg, #160e2a 0%, #1d1236 75%, var(--bg) 100%);
+}
+.hr-page .hr-hero h1 { font-weight: 820; letter-spacing: -0.045em; }
+.hr-page .hr-eyebrow-pill {
+  background: linear-gradient(120deg, #29036c, #6c40b5);
+  color: #fff; border: 0; padding: 7px 16px;
+}
+html[data-theme="dark"] .hr-page .hr-eyebrow-pill {
+  background: linear-gradient(120deg, #b896fb, #8a56ee);
+  color: #15092b;
+}
+.hr-page .hr-hero-actions .btn { border-radius: 999px; }
+.hr-page .hr-hub-card { border-radius: 34px; }
+.hr-page .hr-why-tile,
+.hr-page .hr-proc-step { border-radius: 26px; background: var(--card); border-color: #e2d5f3; box-shadow: 0 10px 26px rgba(41, 3, 108, 0.06); }
+html[data-theme="dark"] .hr-page .hr-why-tile,
+html[data-theme="dark"] .hr-page .hr-proc-step { border-color: #362752; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28); }
+.hr-page .hr-arch-section {
+  background: linear-gradient(180deg, #f3ecfc 0%, #fbf9ff 100%);
+  border-radius: 48px 48px 0 0;
+  margin-top: -18px;
+}
+html[data-theme="dark"] .hr-page .hr-arch-section {
+  background: linear-gradient(180deg, #1a1030 0%, #110d1e 100%);
+}

@@ -7,81 +7,122 @@
 
   const norm = s => (s || '').replace(/\s+/g, ' ').trim();
 
-  // Build normalized lookup table per language code
+  // Build exact + lowercase lookup maps per language code (plus direct SQ_I18N_HI pack for 100% Hindi coverage)
   const LOOKUP = {};
+  const LOOKUP_CI = {};
   Object.keys(IDX).forEach(code => {
     const map = new Map();
+    const ci = new Map();
     const i = IDX[code];
     for (const key in ROWS) {
       const val = ROWS[key]?.[i];
-      if (val) map.set(norm(key), val);
+      if (!val) continue;
+      const nk = norm(key);
+      map.set(nk, val);
+      ci.set(nk.toLowerCase(), val);
+    }
+    if (code === 'hi' && window.SQ_I18N_HI) {
+      for (const key in window.SQ_I18N_HI) {
+        const val = window.SQ_I18N_HI[key];
+        if (!val) continue;
+        const nk = norm(key);
+        map.set(nk, val);
+        ci.set(nk.toLowerCase(), val);
+      }
     }
     LOOKUP[code] = map;
+    LOOKUP_CI[code] = ci;
   });
 
-  // Snapshot original English text nodes & attributes so switching back is exact
   const textOrig = new WeakMap();
   const attrOrig = new WeakMap();
   let originalTitle = document.title;
+  let translating = false;
+
+  function lookupWord(str, lang) {
+    const map = LOOKUP[lang];
+    const ci = LOOKUP_CI[lang];
+    if (!map) return null;
+    if (map.has(str)) return map.get(str);
+    const low = str.toLowerCase();
+    if (ci.has(low)) return ci.get(low);
+    return null;
+  }
 
   function translateText(enRaw, lang) {
     if (lang === 'en') return enRaw;
-    const map = LOOKUP[lang];
-    if (!map) return enRaw;
     const trimmed = norm(enRaw);
     if (!trimmed) return enRaw;
+    const lead = enRaw.match(/^\s*/)?.[0] || '';
+    const trail = enRaw.match(/\s*$/)?.[0] || '';
 
-    // Exact dictionary match
-    if (map.has(trimmed)) {
-      const lead = enRaw.match(/^\s*/)?.[0] || '';
-      const trail = enRaw.match(/\s*$/)?.[0] || '';
-      return lead + map.get(trimmed) + trail;
+    const exact = lookupWord(trimmed, lang);
+    if (exact) return lead + exact + trail;
+
+    // Strip trailing arrows or punctuation for cleaner hits
+    const stripped = trimmed.replace(/\s*(→|↗|↓|↑|:|\.\.\.|…)$/, '');
+    if (stripped !== trimmed) {
+      const hit = lookupWord(stripped, lang);
+      if (hit) return lead + hit + trimmed.slice(stripped.length) + trail;
     }
 
-    // Handle trailing arrows/punctuation variants cleanly
-    const stripped = trimmed.replace(/\s*(→|↗|↓|↑)$/, '');
-    if (stripped !== trimmed && map.has(stripped)) {
-      const arrow = trimmed.slice(stripped.length);
-      const lead = enRaw.match(/^\s*/)?.[0] || '';
-      const trail = enRaw.match(/\s*$/)?.[0] || '';
-      return lead + map.get(stripped) + arrow + trail;
+    // Strip trailing single period if base matches
+    if (trimmed.endsWith('.') && trimmed.length > 2) {
+      const noDot = trimmed.slice(0, -1);
+      const hit = lookupWord(noDot, lang);
+      if (hit) return lead + hit + (/[。．.]$/.test(hit) ? '' : '.') + trail;
     }
     return enRaw;
   }
 
   function walkAndTranslate(lang) {
-    const skip = 'SCRIPT,STYLE,CODE,NOSCRIPT,SVG,TEXTAREA,.sq-lang,.sq-mob-lang';
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-      acceptNode(node) {
-        if (!node.parentElement) return NodeFilter.FILTER_REJECT;
-        if (node.parentElement.closest(skip)) return NodeFilter.FILTER_REJECT;
-        if (!norm(node.nodeValue)) return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
+    translating = true;
+    try {
+      const skip = 'SCRIPT,STYLE,CODE,NOSCRIPT,SVG,TEXTAREA,.sq-lang,.sq-mob-lang';
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.parentElement) return NodeFilter.FILTER_REJECT;
+          if (node.parentElement.closest(skip)) return NodeFilter.FILTER_REJECT;
+          if (!norm(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      let n;
+      while ((n = walker.nextNode())) {
+        if (!textOrig.has(n)) textOrig.set(n, n.nodeValue);
+        const base = textOrig.get(n);
+        const next = translateText(base, lang);
+        if (n.nodeValue !== next) n.nodeValue = next;
       }
-    });
-    let n;
-    while ((n = walker.nextNode())) {
-      if (!textOrig.has(n)) textOrig.set(n, n.nodeValue);
-      const base = textOrig.get(n);
-      const next = translateText(base, lang);
-      if (n.nodeValue !== next) n.nodeValue = next;
-    }
 
-    // Placeholders & aria-labels
-    document.querySelectorAll('[placeholder]').forEach(el => {
-      if (el.closest('.sq-lang,.sq-mob-lang')) return;
-      if (!attrOrig.has(el)) attrOrig.set(el, {});
-      const rec = attrOrig.get(el);
-      if (!('placeholder' in rec)) rec.placeholder = el.getAttribute('placeholder');
-      el.setAttribute('placeholder', translateText(rec.placeholder, lang));
-    });
+      // Attributes: placeholder, title, aria-label, submit input value
+      document.querySelectorAll('[placeholder],[title],[aria-label],input[type="submit"]').forEach(el => {
+        if (el.closest('.sq-lang,.sq-mob-lang')) return;
+        if (!attrOrig.has(el)) attrOrig.set(el, {});
+        const rec = attrOrig.get(el);
+        for (const attr of ['placeholder', 'title', 'aria-label']) {
+          if (el.hasAttribute(attr)) {
+            if (!(attr in rec)) rec[attr] = el.getAttribute(attr);
+            const next = translateText(rec[attr], lang);
+            if (el.getAttribute(attr) !== next) el.setAttribute(attr, next);
+          }
+        }
+        if (el.tagName === 'INPUT' && el.type === 'submit' && el.value) {
+          if (!('value' in rec)) rec.value = el.value;
+          const next = translateText(rec.value, lang);
+          if (el.value !== next) el.value = next;
+        }
+      });
 
-    // Page title: "Service Name | ScaleQwik"
-    if (lang === 'en') {
-      document.title = originalTitle;
-    } else if (originalTitle.includes('|')) {
-      const [left, right] = originalTitle.split('|').map(s => s.trim());
-      document.title = `${translateText(left, lang)} | ${right}`;
+      // Document title
+      if (lang === 'en') {
+        document.title = originalTitle;
+      } else if (originalTitle.includes('|')) {
+        const [left, right] = originalTitle.split('|').map(s => s.trim());
+        document.title = `${translateText(left, lang)} | ${right}`;
+      }
+    } finally {
+      translating = false;
     }
   }
 
@@ -131,10 +172,7 @@
     const menu = wrap.querySelector('.sq-lang-menu');
     const opts = [...wrap.querySelectorAll('.sq-lang-opt')];
 
-    const close = () => {
-      wrap.classList.remove('is-open');
-      btn.setAttribute('aria-expanded', 'false');
-    };
+    const close = () => { wrap.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); };
     const open = () => {
       wrap.classList.add('is-open');
       btn.setAttribute('aria-expanded', 'true');
@@ -146,7 +184,6 @@
       e.stopPropagation();
       wrap.classList.contains('is-open') ? close() : open();
     });
-
     btn.addEventListener('keydown', e => {
       if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -154,7 +191,6 @@
         (menu.querySelector('.sq-lang-opt.is-selected') || opts[0])?.focus();
       }
     });
-
     opts.forEach((opt, idx) => {
       opt.addEventListener('click', () => {
         applyLanguage(opt.dataset.lang);
@@ -168,13 +204,8 @@
       });
     });
 
-    document.addEventListener('click', e => {
-      if (!wrap.contains(e.target)) close();
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && wrap.classList.contains('is-open')) close();
-    });
-
+    document.addEventListener('click', e => { if (!wrap.contains(e.target)) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && wrap.classList.contains('is-open')) close(); });
     return wrap;
   }
 
@@ -229,10 +260,28 @@
     syncButtons(currentLang);
   }
 
-  // Expose minimal API for debugging / extensions
+  // Re-translate dynamic updates cleanly (tab switches, form feedback)
+  let moTimer = null;
+  if ('MutationObserver' in window) {
+    const mo = new MutationObserver(() => {
+      if (translating || currentLang === 'en') return;
+      clearTimeout(moTimer);
+      moTimer = setTimeout(() => {
+        if (!translating && currentLang !== 'en') walkAndTranslate(currentLang);
+      }, 90);
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+
+  // Cross-tab language persistence sync
+  window.addEventListener('storage', e => {
+    if (e.key === STORAGE_KEY && e.newValue && e.newValue !== currentLang) {
+      applyLanguage(e.newValue);
+    }
+  });
+
   window.SQ_I18N = { apply: applyLanguage, get: () => currentLang, langs: LANGS };
 
-  // Boot cleanly
   buildDesktopSwitcher();
   buildMobileSwitcher();
   applyLanguage(currentLang);

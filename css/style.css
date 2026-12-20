@@ -4051,3 +4051,66 @@ html[data-theme=dark] .sq .sq-mob-sublink.sq-nav-active {
     height: 17px;
   }
 }
+
+/* --- ScaleQwik Homepage Alignment, Overflow & Light/Dark Polish --- */
+html, body { overflow-x: clip; }
+html[data-theme="light"] body,
+html[data-theme="light"] .sq:not([class*="-page"]) {
+  background: #ffffff;
+  color: #171323;
+}
+html[data-theme="dark"] body {
+  background: #130e1c;
+  color: #f4eefb;
+}
+.sq .strip {
+  margin-top: -12px;
+  padding: 0 0 38px;
+}
+.sq .marquee {
+  padding: 20px 0;
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+.sq .track {
+  align-items: center;
+}
+.sq .track span {
+  line-height: 1.25;
+  padding: 4px 0;
+  white-space: nowrap;
+}
+.sq .track svg {
+  flex: none;
+  display: block;
+}
+.sq .services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.sq .reel-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@media (max-width: 860px) {
+  .sq .strip {
+    margin-top: 16px;
+    padding: 0 0 28px;
+  }
+  .sq .track span {
+    width: 155px;
+    font-size: 18px;
+  }
+  .sq .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .sq .track span {
+    width: 138px;
+    font-size: 16px;
+  }
+}

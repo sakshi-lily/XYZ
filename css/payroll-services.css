@@ -325,3 +325,68 @@ html[data-theme="dark"] .pay-page .site-footer { background: linear-gradient(180
 @media (prefers-reduced-motion: reduce) {
   .pay-reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* === DISTINCT VISUAL IDENTITY: Precision Fintech / Financial Dashboard === */
+.pay-page {
+  --bg: #f4f2f8;
+  --soft: #e9e4f2;
+  --card: #ffffff;
+  --line: #d4cce4;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme="dark"] .pay-page {
+  --bg: #0e0a17;
+  --soft: #161026;
+  --card: #1a132c;
+  --line: #2f2547;
+}
+.pay-masthead {
+  background:
+    linear-gradient(to right, rgba(108, 64, 181, 0.065) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(to bottom, rgba(108, 64, 181, 0.065) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(180deg, #ffffff 0%, #f1eef7 100%);
+  border-bottom: 2px solid var(--line);
+}
+html[data-theme="dark"] .pay-masthead {
+  background:
+    linear-gradient(to right, rgba(184, 150, 251, 0.08) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(to bottom, rgba(184, 150, 251, 0.08) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(180deg, #130d22 0%, #0e0a17 100%);
+}
+.pay-page .pay-hero-grid { grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); }
+.pay-page .pay-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  border-radius: 6px; border: 1px solid var(--a); background: rgba(108, 64, 181, 0.08);
+  padding: 5px 12px; letter-spacing: 0.12em;
+}
+.pay-page .pay-hero h1 { font-weight: 800; letter-spacing: -0.035em; border-left: 4px solid var(--a); padding-left: 16px; }
+.pay-page .pay-hero-actions .btn { border-radius: 8px; }
+.pay-page .pay-dash {
+  border-radius: 12px;
+  background: linear-gradient(160deg, #15082e 0%, #24104d 72%, #3a1a7a 100%);
+  border: 1px solid rgba(184, 150, 251, 0.45);
+  box-shadow: 0 22px 48px rgba(21, 8, 46, 0.28);
+}
+.pay-page .pay-section.pay-alt {
+  background: var(--soft);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.pay-page .pay-sol-card,
+.pay-page .pay-ben-card,
+.pay-page .pay-wf-card,
+.pay-page .pay-pstep {
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--a);
+  box-shadow: 0 4px 14px rgba(41, 3, 108, 0.05);
+}
+.pay-page .pay-sol-card:hover,
+.pay-page .pay-ben-card:hover {
+  border-top-color: var(--p);
+  box-shadow: 0 12px 26px rgba(41, 3, 108, 0.11);
+}
+.pay-page .pay-form-box { border-radius: 12px; border: 1px solid var(--line); }
+.pay-page .pay-input,
+.pay-page .pay-submit { border-radius: 8px; }
+.pay-page .pay-cta-box { border-radius: 14px; }
